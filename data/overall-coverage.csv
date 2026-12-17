@@ -1,0 +1,4 @@
+period,records,method,coverage_pct
+2022-04_to_2023-03,7528975,requested_nodes,52.702946
+2022-04_to_2023-03,7528975,historical_nonzero_probability_x_requested_nodes,59.596213
+2022-04_to_2023-03,7528975,shrunk_historical_burden_per_node_x_requested_nodes,60.759095

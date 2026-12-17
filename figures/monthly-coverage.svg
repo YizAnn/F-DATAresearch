@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 455" role="img" aria-labelledby="t d">
+<title id="t">Monthly coverage improvement</title>
+<desc id="d">Coverage gained over ranking by requested nodes, in percentage points, April 2022 through March 2023. All 12 months were positive.</desc>
+<rect width="780" height="455" rx="12" fill="#f3f7f6"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="38" y="37" font-size="22" font-weight="bold" fill="#102b2a">How much more did the history score cover?</text>
+<text x="38" y="60" font-size="13" fill="#395653">Coverage gained over ranking by requested nodes  ·  percentage points</text>
+<line x1="123" y1="100" x2="123" y2="397" stroke="#cadad6"/>
+<text x="123" y="91" text-anchor="middle" font-size="12" fill="#395653">0</text>
+<line x1="259" y1="100" x2="259" y2="397" stroke="#cadad6"/>
+<text x="259" y="91" text-anchor="middle" font-size="12" fill="#395653">4</text>
+<line x1="395" y1="100" x2="395" y2="397" stroke="#cadad6"/>
+<text x="395" y="91" text-anchor="middle" font-size="12" fill="#395653">8</text>
+<line x1="531" y1="100" x2="531" y2="397" stroke="#cadad6"/>
+<text x="531" y="91" text-anchor="middle" font-size="12" fill="#395653">12</text>
+<line x1="667" y1="100" x2="667" y2="397" stroke="#cadad6"/>
+<text x="667" y="91" text-anchor="middle" font-size="12" fill="#395653">16</text>
+<text x="38" y="117" font-size="13" fill="#233f3c">2022-04</text>
+<rect x="123" y="104" width="48.66" height="17" rx="3" fill="#28786d"/>
+<text x="180.66" y="117" font-size="13" fill="#102b2a">+1.43</text>
+<text x="38" y="141" font-size="13" fill="#233f3c">2022-05</text>
+<rect x="123" y="128" width="88.38" height="17" rx="3" fill="#28786d"/>
+<text x="220.38" y="141" font-size="13" fill="#102b2a">+2.60</text>
+<text x="38" y="165" font-size="13" fill="#233f3c">2022-06</text>
+<rect x="123" y="152" width="208.59" height="17" rx="3" fill="#28786d"/>
+<text x="340.59" y="165" font-size="13" fill="#102b2a">+6.13</text>
+<text x="38" y="189" font-size="13" fill="#233f3c">2022-07</text>
+<rect x="123" y="176" width="325.93" height="17" rx="3" fill="#28786d"/>
+<text x="457.93" y="189" font-size="13" fill="#102b2a">+9.59</text>
+<text x="38" y="213" font-size="13" fill="#233f3c">2022-08</text>
+<rect x="123" y="200" width="382.79" height="17" rx="3" fill="#28786d"/>
+<text x="514.79" y="213" font-size="13" fill="#102b2a">+11.26</text>
+<text x="38" y="237" font-size="13" fill="#233f3c">2022-09</text>
+<rect x="123" y="224" width="365.02" height="17" rx="3" fill="#28786d"/>
+<text x="497.02" y="237" font-size="13" fill="#102b2a">+10.74</text>
+<text x="38" y="261" font-size="13" fill="#233f3c">2022-10</text>
+<rect x="123" y="248" width="203.79" height="17" rx="3" fill="#28786d"/>
+<text x="335.79" y="261" font-size="13" fill="#102b2a">+5.99</text>
+<text x="38" y="285" font-size="13" fill="#233f3c">2022-11</text>
+<rect x="123" y="272" width="203.25" height="17" rx="3" fill="#28786d"/>
+<text x="335.25" y="285" font-size="13" fill="#102b2a">+5.98</text>
+<text x="38" y="309" font-size="13" fill="#233f3c">2022-12</text>
+<rect x="123" y="296" width="355.95" height="17" rx="3" fill="#28786d"/>
+<text x="487.95" y="309" font-size="13" fill="#102b2a">+10.47</text>
+<line x1="38" y1="317" x2="730" y2="317" stroke="#cadad6"/>
+<text x="38" y="333" font-size="13" fill="#233f3c">2023-01</text>
+<rect x="123" y="320" width="476.98" height="17" rx="3" fill="#28786d"/>
+<text x="608.98" y="333" font-size="13" fill="#102b2a">+14.03</text>
+<text x="38" y="357" font-size="13" fill="#233f3c">2023-02</text>
+<rect x="123" y="344" width="270.00" height="17" rx="3" fill="#28786d"/>
+<text x="402.00" y="357" font-size="13" fill="#102b2a">+7.94</text>
+<text x="38" y="381" font-size="13" fill="#233f3c">2023-03</text>
+<rect x="123" y="368" width="247.58" height="17" rx="3" fill="#28786d"/>
+<text x="379.58" y="381" font-size="13" fill="#102b2a">+7.28</text>
+<text x="38" y="429" font-size="13" fill="#395653">Frozen replay · April 2022–March 2023 · pooled difference +8.06 pp</text>
+</g></svg>
