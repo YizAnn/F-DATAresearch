@@ -1,35 +1,55 @@
 # F-DATA：超算作业风险排序
 
-在每轮只能检查少量排队作业时，先看申请节点最多的，还是先看潜在资源负担最大的？这项课程研究用日本 Fugaku 的公开作业记录做时间回放，把两种排序放在同一计划审核规则下比较。
+在每轮只能检查少量排队作业时，先看申请节点最多的，还是先看预期资源负担最大的？这个研究使用日本富岳（Fugaku）的公开作业记录，在固定审核规则下比较风险排序策略。
 
-**正式验证（2022 年 4 月至 2023 年 3 月）：** 历史负担法覆盖了 **60.76%** 的非零退出关联节点小时，按申请节点数排序覆盖 **52.70%**，差 **8.06 个百分点**。评估覆盖 7,528,975 条发布记录。覆盖是回放中的排序指标，不是实际节省，也不是故障率。
+**时间外测试：2022 年 4 月至 2023 年 3 月，7,528,975 条记录。** 主模型选中 159,279 条作业（2.12%），覆盖 60.76% 的非零退出关联节点小时；申请节点数基线覆盖 52.70%，增量 8.06 个百分点（配对 7 日区块 Bootstrap 95% 工作区间 [7.04, 9.13]）。这里的覆盖是历史回放指标，不是实际节省的资源。
 
-## 为什么不只看申请节点数？
+![每月覆盖率增量](figures/monthly-coverage.svg)
 
-节点数描述规模，却不描述同等规模作业之间的风险差异。另一方面，只按非零退出概率排，也可能把小作业排在关联资源负担更大的作业之前。我们的分数把两者接起来：
+## 研究问题
 
-> 当前申请节点数 × 账号历史的单位申请节点平均负担（对样本少的账号向总体收缩）
+只预测非零退出概率，可能忽略不同作业涉及的资源规模。本文将目标定义为非零退出关联的实际分配节点小时，估计其条件期望，再用于有限容量的作业排序。
 
-新作业的实际分配量、结束时间与退出码都没有进入排序分数。历史只用已经结束且标签至少成熟 24 小时的作业。
+主方法使用申请节点数和提交时已经成熟的账号历史：以 30 天窗口估计单位申请节点负担，对历史较少的账号向全局均值收缩，再乘回当前申请规模。分数在提交时冻结；当前作业的实际分配节点、退出码和运行时长不进入预测分数。
 
-## 12 个月结果
+## 结果
 
-![12 个月的历史负担法与节点数基线覆盖率差值](figures/monthly-coverage.svg)
+| 方法 | 正式测试覆盖率 |
+|---|---:|
+| 申请节点数 | 52.70% |
+| 历史原始负担收缩均值 | 57.45% |
+| 历史非零退出概率 × 申请节点数 | 59.60% |
+| CatBoost 两阶段 | 59.49% |
+| LightGBM 归一化 Tweedie | 60.19% |
+| 账号与规模交叉收缩 | 60.59% |
+| 主模型 | 60.76% |
 
-| 对比 | 时间外覆盖率 | 相对申请节点数排序 |
-|---|---:|---:|
-| 申请节点数 | 52.70% | — |
-| 历史非零退出概率 × 申请节点数 | 59.60% | +6.89 个百分点 |
-| 历史单位申请节点负担 × 申请节点数（主方法） | 60.76% | +8.06 个百分点 |
+主模型相对节点数基线 12 个月均领先；相对已利用历史概率的基线，增量为 1.16 个百分点。固定每小时计划名额为 20，将检查频率由每小时一次改为每 15 分钟一次（每次 5 个名额），覆盖率达到 67.83%。两种树模型的 MAE、RMSE 更低；主模型优势也明显集中于部分账号。详见[完整结果说明](docs/results.md)，包括负结果、测量误差敏感性及推断范围。
 
-主方法对节点数基线 12 个月均领先；采用 7 日区块并按冻结协议调整后，单侧增量下界为 **+6.96 个百分点**。最有意思的对照是中间一行：相对已经利用历史退出概率的基线，主方法的增量是 **+1.16 个百分点**，不是 +8.06。它回答的是更窄的问题：在考虑历史失败概率之后，直接估计资源负担能再增加多少覆盖。
+## 代码与数据
 
-## 可以从哪里继续读？
+| 路径 | 内容 |
+|---|---|
+| [design.md](design.md) | 信息时点、候选集合、评价口径 |
+| [src/ranking.py](src/ranking.py) | 提交时滚动历史、收缩评分、确定性并列处理、堆式队列回放参考实现 |
+| [tests/](tests/) | 时间边界、未来信息隔离、重复键、堆与直接扫描一致性测试 |
+| [data/](data/) | 冻结实验的聚合摘录：月度覆盖率、45 格开发参数面、配对区间、预测误差、敏感性 |
+| [scripts/draw_monthly.py](scripts/draw_monthly.py) | 根据汇总数据重绘月度图 |
 
-- [实验设计和口径](design.md)：候选作业、信息时点、分母，以及为什么预测误差与审核覆盖不同。
-- [月度汇总](data/monthly-coverage.csv)和[总体汇总](data/overall-coverage.csv)：来自同一次冻结验证。用 `python3 scripts/draw_monthly.py` 可从 CSV 重生成图。
-- **可运行的玩具示例**：`python3 examples/queue_demo.py`，只用 Python 标准库和人工构造的作业。它展示同一预算下两种排序为何会选不同作业，不是正式数据复现。
+Python 3.10+，参考代码与测试只依赖标准库：
 
-数据：[F-DATA v1.0 (Zenodo)](https://doi.org/10.5281/zenodo.11467483) · [Antici et al., Scientific Data (2025)](https://www.nature.com/articles/s41597-025-05633-1)
+```bash
+python examples/queue_demo.py
+PYTHONPATH=src python -m unittest discover -s tests -v
+python scripts/draw_monthly.py
+```
 
-**English summary.** A frozen, resource-aware queue replay on 12 months of Fugaku workload data. The main ranking covered 60.76% of observed nonzero-exit-associated node-hours, versus 52.70% for requested-node ranking. This public study note contains aggregate tables, the figure source and a runnable synthetic example, not the original workload records or an end-to-end replay of the frozen study.
+Windows PowerShell 可先设置 `$env:PYTHONPATH = "src"`，再运行测试命令。
+
+此仓库是研究展示版：聚合结果来自已完成的正式实验；参考代码按冻结算法整理，并非完整的 Numba 大规模执行器。示例和单元测试使用人工数据，不冒充真实验证。当前不包含原始数据、逐作业预测、完整课程报告或完整端到端复现环境。
+
+数据来源：[F-DATA (Zenodo)](https://doi.org/10.5281/zenodo.11467483) · [原始数据论文，Scientific Data (2025)](https://doi.org/10.1038/s41597-025-05633-1)。
+
+## English
+
+Resource-aware job ranking under a limited review budget. A submission-time rolling shrinkage score improved coverage of observed nonzero-exit-associated allocated node-hours from 52.70% to 60.76% in a 12-month out-of-time replay on Fugaku workload data. The repository provides a readable reference implementation, synthetic tests and selected empirical aggregates. Coverage is not evidence of avoided losses or the effect of a deployed intervention.
